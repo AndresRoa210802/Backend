@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "toques",
+  "info": {
+    "singularName": "toque",
+    "pluralName": "toques",
+    "displayName": "toque"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string"
+    },
+    "nota": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "date"
+    },
+    "aspirante": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::aspirante.aspirante",
+      "mappedBy": "toque"
+    }
+  }
+}

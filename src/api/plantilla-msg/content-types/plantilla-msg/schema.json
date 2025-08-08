@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plantilla_msgs",
+  "info": {
+    "singularName": "plantilla-msg",
+    "pluralName": "plantilla-msgs",
+    "displayName": "plantilla_msg"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "mensaje": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    }
+  }
+}

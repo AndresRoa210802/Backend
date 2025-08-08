@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "aspirantes",
+  "info": {
+    "singularName": "aspirante",
+    "pluralName": "aspirantes",
+    "displayName": "aspirante"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "unique": false
+    },
+    "apellidos": {
+      "type": "string",
+      "required": true,
+      "unique": false
+    },
+    "email": {
+      "type": "email",
+      "required": false,
+      "unique": true
+    },
+    "telefono": {
+      "type": "text",
+      "required": false,
+      "unique": true
+    },
+    "grado_escolar": {
+      "type": "string"
+    },
+    "medio_contacto": {
+      "type": "string",
+      "required": true,
+      "unique": false
+    },
+    "comentario": {
+      "type": "text"
+    },
+    "campus": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::campus.campus",
+      "inversedBy": "aspirantes"
+    },
+    "carrera": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::carrera.carrera",
+      "inversedBy": "aspirantes"
+    },
+    "municipio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::municipio.municipio",
+      "inversedBy": "aspirantes"
+    },
+    "enteraste": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::enteraste.enteraste",
+      "inversedBy": "aspirantes"
+    },
+    "bachillerato": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::bachillerato.bachillerato",
+      "inversedBy": "aspirantes"
+    },
+    "toque": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::toque.toque",
+      "inversedBy": "aspirante"
+    },
+    "users_permissions_users": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "aspirante"
+    }
+  }
+}

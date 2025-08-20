@@ -414,6 +414,7 @@ export interface ApiAspiranteAspirante extends Struct.CollectionTypeSchema {
     >;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    satatus: Schema.Attribute.Relation<'oneToOne', 'api::satatu.satatu'>;
     telefono: Schema.Attribute.Text & Schema.Attribute.Unique;
     toque: Schema.Attribute.Relation<'oneToOne', 'api::toque.toque'>;
     updatedAt: Schema.Attribute.DateTime;
@@ -587,6 +588,43 @@ export interface ApiEnterasteEnteraste extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiEventoEvento extends Struct.CollectionTypeSchema {
+  collectionName: 'eventos';
+  info: {
+    displayName: 'Evento';
+    pluralName: 'eventos';
+    singularName: 'evento';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Fecha: Schema.Attribute.Date;
+    Hora: Schema.Attribute.Time;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::evento.evento'
+    > &
+      Schema.Attribute.Private;
+    municipio: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::municipio.municipio'
+    >;
+    Nombre: Schema.Attribute.String;
+    personal: Schema.Attribute.Relation<'oneToOne', 'api::personal.personal'>;
+    publishedAt: Schema.Attribute.DateTime;
+    satatu: Schema.Attribute.Relation<'oneToOne', 'api::satatu.satatu'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Vehiculo: Schema.Attribute.String;
+  };
+}
+
 export interface ApiMunicipioMunicipio extends Struct.CollectionTypeSchema {
   collectionName: 'municipios';
   info: {
@@ -647,6 +685,10 @@ export interface ApiPersonalPersonal extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
@@ -674,6 +716,35 @@ export interface ApiPlantillaMsgPlantillaMsg
     mensaje: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSatatuSatatu extends Struct.CollectionTypeSchema {
+  collectionName: 'satatus';
+  info: {
+    displayName: 'satatus';
+    pluralName: 'satatus';
+    singularName: 'satatu';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    evento: Schema.Attribute.Relation<'oneToOne', 'api::evento.evento'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::satatu.satatu'
+    > &
+      Schema.Attribute.Private;
+    Nombre: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1260,9 +1331,11 @@ declare module '@strapi/strapi' {
       'api::carrera.carrera': ApiCarreraCarrera;
       'api::documento.documento': ApiDocumentoDocumento;
       'api::enteraste.enteraste': ApiEnterasteEnteraste;
+      'api::evento.evento': ApiEventoEvento;
       'api::municipio.municipio': ApiMunicipioMunicipio;
       'api::personal.personal': ApiPersonalPersonal;
       'api::plantilla-msg.plantilla-msg': ApiPlantillaMsgPlantillaMsg;
+      'api::satatu.satatu': ApiSatatuSatatu;
       'api::semaforo.semaforo': ApiSemaforoSemaforo;
       'api::toque.toque': ApiToqueToque;
       'plugin::content-releases.release': PluginContentReleasesRelease;

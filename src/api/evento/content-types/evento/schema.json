@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "eventos",
+  "info": {
+    "singularName": "evento",
+    "pluralName": "eventos",
+    "displayName": "Evento"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Fecha": {
+      "type": "date"
+    },
+    "Vehiculo": {
+      "type": "string"
+    },
+    "Nombre": {
+      "type": "string"
+    },
+    "municipio": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::municipio.municipio"
+    },
+    "personal": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::personal.personal"
+    },
+    "Hora": {
+      "type": "time"
+    },
+    "satatu": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::satatu.satatu"
+    }
+  }
+}

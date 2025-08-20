@@ -83,6 +83,11 @@
       "relation": "oneToMany",
       "target": "plugin::users-permissions.user",
       "mappedBy": "aspirante"
+    },
+    "satatus": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::satatu.satatu"
     }
   }
 }
